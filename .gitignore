@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+data/
+__pycache__/
+*.log
+.venv-freqtrade/
+.venv-docling/
+
+# private
+.env
+*.duckdb
+*.duckdb.wal
+tools/rea/

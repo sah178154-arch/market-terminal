@@ -1,0 +1,160 @@
+{
+ "stocks": [
+  {
+   "id": "yahoo:NVDA",
+   "name": "Nvidia"
+  },
+  {
+   "id": "yahoo:AAPL",
+   "name": "Apple"
+  },
+  {
+   "id": "yahoo:MSFT",
+   "name": "Microsoft"
+  },
+  {
+   "id": "yahoo:GOOGL",
+   "name": "Alphabet"
+  },
+  {
+   "id": "yahoo:AMZN",
+   "name": "Amazon"
+  },
+  {
+   "id": "yahoo:META",
+   "name": "Meta"
+  },
+  {
+   "id": "yahoo:TSLA",
+   "name": "Tesla"
+  },
+  {
+   "id": "yahoo:AMD",
+   "name": "AMD"
+  },
+  {
+   "id": "yahoo:PLTR",
+   "name": "Palantir"
+  },
+  {
+   "id": "yahoo:COIN",
+   "name": "Coinbase"
+  },
+  {
+   "id": "yahoo:ANT",
+   "name": "Anthropic"
+  },
+  {
+   "id": "yahoo:SPCX",
+   "name": "SpaceX"
+  }
+ ],
+ "indices": [
+  {
+   "id": "yahoo:^GSPC",
+   "name": "S&P 500"
+  },
+  {
+   "id": "yahoo:^IXIC",
+   "name": "Nasdaq"
+  },
+  {
+   "id": "yahoo:^DJI",
+   "name": "Dow Jones"
+  },
+  {
+   "id": "yahoo:^VIX",
+   "name": "VIX"
+  },
+  {
+   "id": "yahoo:^FTSE",
+   "name": "FTSE 100"
+  },
+  {
+   "id": "yahoo:^N225",
+   "name": "Nikkei 225"
+  },
+  {
+   "id": "yahoo:GC=F",
+   "name": "Gold"
+  },
+  {
+   "id": "yahoo:SI=F",
+   "name": "Silver"
+  },
+  {
+   "id": "yahoo:CL=F",
+   "name": "Oil WTI"
+  },
+  {
+   "id": "yahoo:BZ=F",
+   "name": "Oil Brent"
+  },
+  {
+   "id": "yahoo:^NDX",
+   "name": "Nasdaq 100"
+  },
+  {
+   "id": "yahoo:^KS200",
+   "name": "Korea 200"
+  },
+  {
+   "id": "yahoo:PL=F",
+   "name": "Platinum"
+  },
+  {
+   "id": "yahoo:HG=F",
+   "name": "Copper"
+  },
+  {
+   "id": "yahoo:NG=F",
+   "name": "Natural gas"
+  },
+  {
+   "id": "yahoo:EURUSD=X",
+   "name": "Euro"
+  }
+ ],
+ "crypto": [
+  {
+   "id": "binance:BTC/USDT",
+   "name": "Bitcoin"
+  },
+  {
+   "id": "binance:ETH/USDT",
+   "name": "Ethereum"
+  },
+  {
+   "id": "binance:SOL/USDT",
+   "name": "Solana"
+  },
+  {
+   "id": "binance:XRP/USDT",
+   "name": "XRP"
+  },
+  {
+   "id": "binance:BNB/USDT",
+   "name": "BNB"
+  },
+  {
+   "id": "binance:DOGE/USDT",
+   "name": "Dogecoin"
+  },
+  {
+   "id": "binance:ADA/USDT",
+   "name": "Cardano"
+  },
+  {
+   "id": "binance:LINK/USDT",
+   "name": "Chainlink"
+  },
+  {
+   "id": "binance:AVAX/USDT",
+   "name": "Avalanche"
+  },
+  {
+   "id": "binance:LTC/USDT",
+   "name": "Litecoin"
+  }
+ ]
+}

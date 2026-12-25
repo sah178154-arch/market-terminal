@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Terminal</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="back" aria-label="Previous">&lt;</button><button id="fwd" aria-label="Next">&gt;</button>
+  <span class="chip" id="chip">--</span>
+  <form id="cmd">
+    <input id="ticker" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Command line" placeholder="Type NVDA, BTC 4H, GOLD or HELP">
+    <button>&lt;GO&gt;</button>
+  </form>
+  <button id="help-btn">Help</button>
+</header>
+<div id="msg" role="status"></div>
+<div class="clocks" id="clocks"></div>
+<main>
+  <section class="win">
+    <div class="quote" id="quote"></div>
+    <div class="red"><b id="sec">--</b><button id="toggle">95) Add to list</button><span>Market Monitor</span></div>
+    <div class="tabrow"><div class="tabs" id="tabs" role="tablist"></div><div class="pick" id="mode" role="group" aria-label="Which price"><button type="button" data-live="1" title="The 24/7 future that follows each stock, live">96) Live 24/7</button><button type="button" data-live="0" title="The price from the stock exchange, from Yahoo Finance">97) Official</button></div></div>
+    <div class="alert" id="quotes-alert" role="alert" hidden></div>
+    <div class="scroll"><table id="mon">
+      <thead><tr><th>Description</th><th>Last</th><th id="h-chg">Chg</th><th id="h-pct">%</th><th>Time</th><th class="wide">Bid</th><th class="wide">Ask</th><th class="wide" id="h-size">Volume</th><th class="wide" id="h-off" hidden>Official</th></tr></thead>
+      <tbody></tbody></table></div>
+    <div class="src" id="mon-src">SOURCE --</div>
+    <div class="tools"><span id="c-name">--</span><span id="tfs" role="group" aria-label="Candle size"></span>
+      <span id="types" role="group" aria-label="Chart type"><button data-type="line">Line</button><button data-type="candle">Candle</button></span></div>
+    <div class="alert" id="alert" role="alert" hidden></div>
+    <div id="chart-box"><div id="chart"></div><div id="legend"></div></div>
+    <div class="src" id="src">SOURCE --</div>
+  </section>
+  <section class="win" id="right">
+    <div class="quote" id="pulse"></div>
+    <div class="red"><b id="r-sec">--</b><button id="sound" aria-pressed="false">98) Sound off</button><span id="r-title"></span></div>
+    <div class="tabs" id="r-tabs" role="tablist"></div>
+    <div class="alert" id="r-alert" role="alert" hidden></div>
+    <div class="page" id="p-sum">
+      <div id="twin" hidden></div>
+      <table class="tight"><thead><tr><th>Average price paid</th><th>VWAP</th><th>Volume</th><th>Value</th><th class="wide">High</th><th class="wide">Low</th><th class="wide">Std dev</th><th class="wide">Trades</th><th class="wide">Avg size</th></tr></thead><tbody id="vw"></tbody></table>
+      <div class="src" id="vw-src">SOURCE --</div>
+      <div class="cells">
+        <div class="cell"><h2>Volume at price <small><i class="k y"></i>up <i class="k b"></i>down <i class="k r"></i>busiest</small></h2><div id="vap" class="fill"></div><div class="src" id="vap-src"></div></div>
+        <div class="cell"><h2>Order book <small><label>Within <select id="band"></select></label></small></h2><div id="balance"></div><div class="fill"><table class="ob"><thead><tr><th>Size</th><th>Bid</th><th>Ask</th><th>Size</th></tr></thead><tbody id="ob"></tbody></table></div><div class="src" id="ob-src">SOURCE --</div></div>
+        <div class="cell"><h2>Trades, live <small><span id="tr-coin"></span> <select id="tr-kind" aria-label="Which trades"><option value="one">This market</option><option value="all">All stocks</option></select></small></h2><div class="fill"><table><thead><tr id="tr-head"><th>Time</th><th>Price</th><th>Size</th><th>Value</th></tr></thead><tbody id="tr"></tbody></table></div><div class="src" id="tr-src">SOURCE --</div></div>
+        <div class="cell"><h2>Whale trades <small><select id="wh-sort" aria-label="Order"><option value="new">Newest</option><option value="big">Biggest</option></select> <label>Over $ <input id="whale-min" inputmode="numeric" size="9"></label></small></h2><div class="fill"><table><thead><tr><th>Time</th><th>Coin</th><th>Price</th><th>Value</th></tr></thead><tbody id="wh"></tbody></table></div><div class="src" id="wh-src">SOURCE --</div></div>
+      </div>
+    </div>
+    <div class="page" id="p-whale" hidden></div>
+    <div class="page" id="p-heat" hidden></div>
+    <div class="page" id="p-move" hidden></div>
+    <div class="page" id="p-test" hidden></div>
+    <div class="page" id="p-sec" hidden></div>
+    <div class="page" id="p-defi" hidden></div>
+    <div class="page" id="p-news" hidden></div>
+    <div class="page" id="p-ai" hidden></div>
+    <div class="page" id="p-pdf" hidden></div>
+    <div class="page" id="p-bot" hidden></div>
+  </section>
+</main>
+<div class="tape"><b id="tape-src">--</b><div><p id="tape"></p></div></div>
+<div class="strip" id="alerts"><b>ALERT</b><span>Watching for large trades and sudden moves</span></div>
+<div id="band-news"><p>Loading headlines</p></div>
+<footer>PAPER TRADING ONLY. THIS TERMINAL CANNOT PLACE ORDERS.</footer>
+<dialog id="help">
+  <div class="red"><b>HELP</b><form method="dialog"><button>Close</button></form></div>
+  <table><tbody>
+    <tr><td>NVDA</td><td>Open a stock, coin, index or commodity</td></tr>
+    <tr><td>BTC 4H</td><td>Open with a candle size: 1M 5M 15M 1H 4H 1D 1W</td></tr>
+    <tr><td>LTC US</td><td>Open the stock when a coin has the same ticker</td></tr>
+    <tr><td>CAT CRYPTO</td><td>Open the coin when a stock has the same ticker</td></tr>
+    <tr><td>ADD TSLA</td><td>Add to your watchlist</td></tr>
+    <tr><td>DEL TSLA</td><td>Remove from your watchlist</td></tr>
+    <tr><td>TEST NVDA</td><td>Strategy tester for that market</td></tr>
+    <tr><td>SEC NVDA</td><td>Company results, filings and insider trades</td></tr>
+    <tr><td>13F BRK-B</td><td>What a big investor owns</td></tr>
+    <tr><td>TVL SOLANA</td><td>DeFi money on one chain, last year</td></tr>
+    <tr><td>WHALE 100000</td><td>Set the whale size in dollars</td></tr>
+    <tr><td>NEWS HEAT MOVE MOOD AI PDF BOT</td><td>Open that panel</td></tr>
+    <tr><td>25</td><td>Any number on the screen opens what is next to it</td></tr>
+    <tr><td>UNITREE LIVE</td><td>Open a 24/7 future by its own name</td></tr>
+    <tr><td>GOLD OIL SPX VIX</td><td>Shortcuts that work as tickers</td></tr>
+  </tbody></table>
+</dialog>
+<script src="/lib/charts/lightweight-charts.standalone.production.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/panels.js"></script>
+<script src="/static/research.js"></script>
+<script src="/static/bot.js"></script>
+<script src="/static/boot.js"></script>
+</body>
+</html>

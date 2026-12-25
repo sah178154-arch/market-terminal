@@ -1,0 +1,11 @@
+{
+  "name": "market-terminal",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "lightweight-charts": "5.4.0",
+    "@perspective-dev/client": "5.13.1",
+    "@perspective-dev/viewer": "5.13.1",
+    "@perspective-dev/viewer-datagrid": "5.13.1"
+  }
+}
