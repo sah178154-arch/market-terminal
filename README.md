@@ -18,11 +18,60 @@
 |---|---|
 | ![Heatmap](docs/heatmap.jpg) | ![Phone](docs/phone.jpg) |
 
-## Install (Windows)
-1. Install [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org).
-2. Download this project (green **Code** button, then **Download ZIP**) and unzip it, or run `git clone https://github.com/sah178154-arch/market-terminal`.
-3. Double-click `setup.bat`. It asks before installing, about 400 MB. It asks again before two optional extras, freqtrade and docling, about 3 GB.
-4. Double-click `start.bat`. The browser opens at http://localhost:8050. Close the black window to stop.
+## Install (Windows, with PowerShell)
+Open the **Start** menu, type `PowerShell` and open it. Paste one line at a time and press Enter.
+
+**1. Once per computer:** install Git, uv and Node.js. Skip the ones you have.
+
+```powershell
+winget install --id Git.Git -e --source winget
+```
+```powershell
+winget install --id astral-sh.uv -e --source winget
+```
+```powershell
+winget install --id OpenJS.NodeJS.LTS -e --source winget
+```
+
+Then **close PowerShell and open it again**.
+
+**2. Get the terminal and set it up.** It asks before installing, about 400 MB. It asks again before two optional extras, freqtrade and docling, about 3 GB.
+
+```powershell
+git clone https://github.com/sah178154-arch/market-terminal "$HOME\market-terminal"
+```
+```powershell
+& "$HOME\market-terminal\setup.bat"
+```
+
+**3. Start it.** This is the only line you need from now on. The browser opens at http://localhost:8050. Close the window to stop.
+
+```powershell
+& "$HOME\market-terminal\start.bat"
+```
+
+**To update:** stop the terminal, run this line, then run the `setup.bat` line again. Your data stays.
+
+```powershell
+git -C "$HOME\market-terminal" pull
+```
+
+<details>
+<summary>الشرح بالعربي</summary>
+<div dir="rtl">
+
+افتح قائمة **ابدأ**، واكتب `PowerShell`، ثم افتحه. الصق الأسطر أعلاه واحدًا واحدًا، واضغط Enter بعد كل سطر.
+
+1. **مرة واحدة لكل جهاز:** ثبّت Git و uv و Node.js، وتجاوز الموجود عندك. بعدها أغلق PowerShell وافتحه من جديد.
+2. **التثبيت:** الصق سطر `git clone` ثم سطر `setup.bat`. اضغط `Y` للموافقة (نحو 400 ميجابايت). السؤال الثاني عن إضافات اختيارية حجمها نحو 3 جيجابايت، واضغط `N` لتجاوزها.
+3. **التشغيل:** الصق سطر `start.bat`، ويفتح المتصفح وحده. هذا هو السطر الوحيد الذي تحتاجه بعد ذلك. للإيقاف أغلق النافذة.
+
+**للتحديث:** أوقف البرنامج، والصق سطر `git ... pull`، ثم سطر `setup.bat` مرة أخرى. بياناتك تبقى.
+
+</div>
+</details>
+
+**Without PowerShell:** install [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org), download the ZIP (green **Code** button, then **Download ZIP**), unzip it, double-click `setup.bat`, then `start.bat`.
 
 **On your phone:** double-click `start-phone.bat` and open the link it prints, on the same Wi-Fi. If Windows asks, allow private networks only. The link contains a secret key, so do not share it.
 
